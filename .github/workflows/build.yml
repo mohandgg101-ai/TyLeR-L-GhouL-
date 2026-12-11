@@ -13,7 +13,12 @@ jobs:
           distribution: 'temurin'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Build APK
+      - name:     - name: Build APK
+      working-directory: build
+      run: |
+        chmod +x gradlew
+        ./gradlew assembleDebug
+        
         run: |
           if [ -f "settings.gradle.kts" ] || [ -f "settings.gradle" ]; then
             gradle assembleDebug
