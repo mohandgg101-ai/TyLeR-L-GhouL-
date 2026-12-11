@@ -1,5 +1,6 @@
 name: Build Android APK
-on: [push, workflow_dispatch]
+
+on: [push]
 
 jobs:
   build:
@@ -13,20 +14,11 @@ jobs:
           distribution: 'temurin'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name:     - name: Build APK
-      working-directory: build
-      run: |
-        chmod +x gradlew
-        ./gradlew assembleDebug
-        
+      - name: Build APK
+        working-directory: build
         run: |
-          if [ -f "settings.gradle.kts" ] || [ -f "settings.gradle" ]; then
-            gradle assembleDebug
-          else
-            ROOT_DIR=$(find . -name "settings.gradle*" -exec dirname {} \; | head -n 1)
-            cd "$ROOT_DIR"
-            gradle assembleDebug
-          fi
+          chmod +x gradlew
+          ./gradlew assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
